@@ -24,16 +24,18 @@ def main():
         
         key_lst = pg.key.get_pressed() #練習10-3 全てのキーの押下状態の取得
         
-        kk_rct.move_ip(-1, 0)
+        movex = -1
+        movey = 0
 
-        if key_lst[pg.K_UP]: #上矢印キーを押したら
-            kk_rct.move_ip(0, -1) #上に移動
-        if key_lst[pg.K_DOWN]: #下矢印キーを押したら
-            kk_rct.move_ip(0, +1) #下に移動
-        if key_lst[pg.K_LEFT]: #左矢印キーを押したら
-            kk_rct.move_ip(-1, 0) #左に移動
-        if key_lst[pg.K_RIGHT]: #右矢印キーを押したら
-            kk_rct.move_ip(+2, 0) #右に移動
+        if key_lst[pg.K_UP]:
+            movey -= 1
+        if key_lst[pg.K_DOWN]:
+            movey += 1
+        if key_lst[pg.K_LEFT]:
+            movex -= 1
+        if key_lst[pg.K_RIGHT]:
+            movex += 2
+        kk_rct.move_ip(movex, movey)
         
         
         x = tmr%3200
