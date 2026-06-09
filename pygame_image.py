@@ -16,12 +16,16 @@ def main():
     kk_rct = kk_img.get_rect() #練習10-1 こうかとんRectの取得
     kk_rct.center = 300, 200 #練習10-2 こうかとんRecctに中心座標を設定
 
+
     tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
         
         key_lst = pg.key.get_pressed() #練習10-3 全てのキーの押下状態の取得
+        
+        kk_rct.move_ip(-1, 0)
+
         if key_lst[pg.K_UP]: #上矢印キーを押したら
             kk_rct.move_ip(0, -1) #上に移動
         if key_lst[pg.K_DOWN]: #下矢印キーを押したら
@@ -29,7 +33,8 @@ def main():
         if key_lst[pg.K_LEFT]: #左矢印キーを押したら
             kk_rct.move_ip(-1, 0) #左に移動
         if key_lst[pg.K_RIGHT]: #右矢印キーを押したら
-            kk_rct.move_ip(+1, 0) #右に移動
+            kk_rct.move_ip(+2, 0) #右に移動
+        
         
         x = tmr%3200
         screen.blit(bg_img, [-x, 0]) #練習5 背景を右から左に動かす
